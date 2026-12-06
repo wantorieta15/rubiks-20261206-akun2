@@ -14,7 +14,7 @@ for (const id of readdirSync(I).sort()) {
   let ms: number[] | null = null;
   if (cube) {
     const par = PAR[id] ?? 15;
-    ms = solveCube(cube, { cubeBud: 5000000, par });
+    ms = solveCube(cube, { cubeBud: 30000000, par });
     if (!ms || !verify(cube, ms)) ms = solveFallback(cube);
     if (ms && !verify(cube, ms)) ms = null;
   }

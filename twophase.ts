@@ -71,7 +71,7 @@ export function solveLimited(cube: any, maxT: number, b: Bud, par = 99): number[
   const tw0 = twistIdx(cube.co), fl0 = flipIdx(cube.eo), sl0 = sliceIdx(cube.ep);
   const h0 = h1(tw0, fl0, sl0);
   let best: number[] | null = null;
-  const K1 = 12, ATT = 100000;
+  const K1 = 12, ATT = 1000000;
   for (let d1 = h0; d1 <= Math.min(12, maxT); d1++) {
     if (best && d1 >= best.length) break;
     if (b.dead) break;
@@ -91,7 +91,7 @@ export function solveLimited(cube: any, maxT: number, b: Bud, par = 99): number[
         if (b.dead || sols.length >= cap) return;
       }
     }
-    // Diverse enumeration: cap solutions per first move so the batch spans the tree.
+    // Cap solutions per first move so the batch spans the tree.
     if (d1 === 0) { if (tw0 === 0 && fl0 === 0 && sl0 === 0) sols.push([]); }
     for (let fm = 0; fm < 18 && d1 > 0; fm++) {
       if (b.dead) break;
